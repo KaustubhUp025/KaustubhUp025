@@ -77,13 +77,15 @@ Reviews MRs/PRs for coordination anti-patterns — missing fencing tokens, retri
 ### 🧪 [GPUyantra](https://github.com/KaustubhUp025/gpuyantra)
 **Agentic GPU kernel optimizer**
 
-🏗️ *Currently building — Google Cloud Hackathon*
+✅ *Submitted — Google Cloud "All Things Agentic" Hackathon (Taskmaster track)*
 
-An agentic system that profiles, analyzes, and optimizes GPU kernels. Feed it a CUDA/Triton kernel, and it iteratively benchmarks, identifies bottlenecks (memory bandwidth, occupancy, warp divergence), and rewrites for better performance.
+A Google ADK agent tree that profiles a live Qwen2.5-1.5B server, writes Triton kernels, verifies them (5 seeds × 3 shapes plus a reward-hack checker, in a sandbox), and hot-swaps them into the running model on an NVIDIA L4. The agent writes its own deployment contract, and the verifier checks it before anything goes live.
 
-Built for the Google Cloud **"All Things Agentic" Hackathon** (Taskmaster track) and my ML infrastructure portfolio.
+**Measured:** RMSNorm ~7× faster than eager PyTorch, 57 layers hot-swapped live. A fairer baseline (Oct 2026) shows it does **not** beat `torch.compile`, so I [corrected the numbers](https://github.com/KaustubhUp025/gpuyantra#correction-2026-10-22-the-torchcompile-baseline).
 
-`CUDA` · `Triton` · `Gemini` · `Google Cloud` · `Profiling`
+[Live dashboard](https://gpuyantra-dashboard-p6o5zbfooq-uc.a.run.app) · [Demo video](https://youtu.be/7pGWpnfUGa8) · [Write-up](https://dev.to/thesilentone25/i-built-an-agent-that-optimizes-gpu-kernels-while-the-model-keeps-serving-267p)
+
+`Triton` · `Google ADK` · `Gemini` · `Firestore` · `Cloud Run` · `PyTorch`
 
 </td>
 </tr>
@@ -177,7 +179,7 @@ Built on the **Vision-Agents SDK** by GetStream.
 ## 🎯 What I'm Up To
 
 - 🛠️ **Shipped** [Ustaad](https://github.com/KaustubhUp025/ustaad) — voice-first repair assistant for the Google Cloud AI Builder Cup 2026
-- 🔧 **Building** [GPUyantra](https://github.com/KaustubhUp025/gpuyantra) — agentic GPU kernel optimization
+- 🛠️ **Shipped** [GPUyantra](https://github.com/KaustubhUp025/gpuyantra) — agentic GPU kernel optimization, submitted to the Google Cloud "All Things Agentic" Hackathon
 - 🔍 **Shipping** [Quolab](https://github.com/KaustubhUp025/quolab) — semantic code search with hybrid retrieval
 - 📚 **Learning** CUDA internals, Triton compiler, ML systems design
 - 🎯 **Targeting** ML infrastructure & GPU systems roles
