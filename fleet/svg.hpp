@@ -242,9 +242,9 @@ inline bool write(const Scene& s, const Theme& th, const std::string& file) {
     std::fprintf(f, "<circle cx=\"%d\" cy=\"%d\" r=\"6\" fill=\"none\" stroke=\"%s\" stroke-width=\"2\"/>"
                     "<text x=\"%d\" y=\"%d\" class=\"m\">yielding</text>\n",
                  LEFT + 196, ly - 4, kYield, LEFT + 208, ly);
-    std::fprintf(f, "<text x=\"%d\" y=\"%d\" class=\"m\">%zu robots · %d yields · %d collisions · "
+    std::fprintf(f, "<text x=\"%d\" y=\"%d\" class=\"m\">%zu robots · %d yield%s · %d collision%s · "
                     "planned in %s ms by space-time A* in C++</text>\n",
-                 LEFT, ly + 24, N, s.waits, s.collisions, s.plan_ms.c_str());
+                 LEFT, ly + 24, N, s.waits, s.waits == 1 ? "" : "s", s.collisions, s.collisions == 1 ? "" : "s", s.plan_ms.c_str());
     std::fprintf(f, "<text x=\"%d\" y=\"%d\" class=\"m\" text-anchor=\"end\">re-planned %s</text>\n",
                  LEFT + gw, ly, s.stamp.c_str());
     std::fprintf(f, "</svg>\n");
