@@ -1,0 +1,59 @@
+name: fleet
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: "17 3 * * *"   # nightly re-plan with a fresh seed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fleet            # one plan at a time; later dispatches queue
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    # Ignore ordinary issues entirely.
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'fleet|')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build planner
+        run: |
+          cmake -S fleet -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Plan
+        id: plan
+        env:  # untrusted values go through env only, never interpolated into the script
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+        run: python3 fleet/dispatch.py
+
+      - name: Commit
+        if: steps.plan.outputs.accepted != 'false'
+        env:
+          COMMIT_MSG: ${{ steps.plan.outputs.commit_msg }}
+        run: |
+          git config user.name "fleet-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets fleet/state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "$COMMIT_MSG"
+          for i in 1 2 3; do git push && break; git pull --rebase; done
+
+      - name: Reply and close
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --body-file comment.md
+          gh issue close "$NUMBER"
