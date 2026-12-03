@@ -24,29 +24,19 @@ Each click opens a pre-filled issue. A GitHub Action runs the <a href="https://g
 
 </div>
 
-### Where I'm heading
+### 📺 On air: things I've built
 
-```mermaid
-flowchart LR
-    now["<b>Now</b><br/>C++ robot fleets"]
-    infer["<b>ML inference</b><br/>batching · KV cache"]
-    gpu["<b>GPU kernels</b><br/>CUDA · Triton"]
-    robo["<b>Autonomy</b><br/>multi-agent planning"]
-    now --> infer
-    now --> gpu
-    now --> robo
-```
+<!-- TV:START -->
+<div align="center">
 
-<details>
-<summary><b>Selected work</b></summary>
-<br>
+<a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/1.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/onair-dark.svg"><img width="100%" alt="Retro TV flipping through my projects" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/onair-light.svg"></picture></a>
 
-- **[GPUyantra](https://github.com/KaustubhUp025/gpuyantra)**: an agent that writes, verifies and hot-swaps Triton kernels into a live model server.
-- **[Quorum](https://github.com/KaustubhUp025/quorum)**: an AI reviewer for distributed-coordination bugs; led to a [fix merged into containerd](https://github.com/containerd/nerdbox/pull/218).
-- **[SemSorter](https://github.com/KaustubhUp025/SemSorter)**: a simulated sorting robot driven by a vision-language model and voice.
-- **[Ustaad](https://github.com/KaustubhUp025/ustaad)**: a voice-first assistant that guides repair technicians in Hindi, Telugu and English.
+<p align="center"><a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/6.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/btn-prev-dark.svg"><img alt="Previous channel" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/btn-prev-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/1.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/btn-next-dark.svg"><img alt="Next channel" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/tv/btn-next-light.svg"></picture></a></p>
+<p align="center"><a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/1.md">1 Ek Kadam</a> &nbsp;·&nbsp; <a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/2.md">2 Ustaad</a> &nbsp;·&nbsp; <a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/3.md">3 Quorum</a> &nbsp;·&nbsp; <a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/4.md">4 GPUyantra</a> &nbsp;·&nbsp; <a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/5.md">5 Quolab</a> &nbsp;·&nbsp; <a href="https://github.com/KaustubhUp025/KaustubhUp025/blob/main/tv/6.md">6 SemSorter</a></p>
 
-</details>
+</div>
+<!-- TV:END -->
+
 
 <p align="center">
 <a href="https://www.linkedin.com/in/kaustubh-upadhyay-b3674b217">LinkedIn</a> ·

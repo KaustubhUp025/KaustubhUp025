@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Ek Kadam",
+    "tag": "Scaler × Wispr Flow hackathon",
+    "accent": "#7ee787",
+    "art": "steps",
+    "pitch": ["A voice-first homework helper for autistic learners.", "It helps a child finish their own answer."],
+    "metrics": [["Never", "gives the answer away"], ["3 hints", "key words → example → two choices"], ["Parent-approved", "every question card"]],
+    "stack": ["Voice", "Wispr Flow", "Cloud Run"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/ek-kadam", "Live demo": "https://ek-kadam-web-681647512622.europe-west4.run.app", "Video": "https://youtu.be/8KCxfsvC1L4"}
+  },
+  {
+    "name": "Ustaad",
+    "tag": "Google Cloud AI Builder Cup '26",
+    "accent": "#f5a524",
+    "art": "voice",
+    "pitch": ["A senior technician in every repair worker's pocket,", "guiding by voice in Hindi, Telugu or English."],
+    "metrics": [["0 / 10", "attempts to bypass the safety gate"], ["10 / 11", "fault cards correct vs. a gold set"], ["3 languages", "while the worker's hands are busy"]],
+    "stack": ["Gemini Live", "Google ADK", "Firestore"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/ustaad", "Live demo": "https://ustaad101.web.app", "Video": "https://youtu.be/UyKmPl6wMFU"}
+  },
+  {
+    "name": "Quorum",
+    "tag": "AI code reviewer",
+    "accent": "#a5a0ff",
+    "art": "diff",
+    "pitch": ["Reviews merge requests for distributed-coordination", "bugs that linters and generic AI reviewers miss."],
+    "metrics": [["9 projects", "real bugs found, incl. vLLM, aiokafka"], ["Merged", "a fix into containerd"], ["259 tests", "passing in CI"]],
+    "stack": ["Gemini 2.5 Pro", "GitLab MCP", "SARIF"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/quorum", "Live demo": "https://quorum-3fnjzg6adq-uc.a.run.app/demo"}
+  },
+  {
+    "name": "GPUyantra",
+    "tag": "All Things Agentic hackathon",
+    "accent": "#76e3ea",
+    "art": "kernels",
+    "pitch": ["An agent that writes, verifies and hot-swaps Triton", "kernels into a live model server."],
+    "metrics": [["~7×", "RMSNorm vs. eager PyTorch"], ["57 layers", "hot-swapped while serving"], ["Honest", "doesn't beat torch.compile yet"]],
+    "stack": ["Triton", "Google ADK", "Qwen2.5-1.5B"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/gpuyantra", "Live demo": "https://gpuyantra-dashboard-p6o5zbfooq-uc.a.run.app", "Video": "https://youtu.be/7pGWpnfUGa8"}
+  },
+  {
+    "name": "Quolab",
+    "tag": "Open source",
+    "accent": "#ff9bce",
+    "art": "search",
+    "pitch": ["Semantic code search and a merge gate,", "built from scratch, with no paid GitLab tier."],
+    "metrics": [["On-device", "embeddings: no API key, no rate limit"], ["tree-sitter", "chunking → vectors → search"], ["SARIF", "findings gate merges"]],
+    "stack": ["tree-sitter", "Embeddings", "MCP"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/quolab"}
+  },
+  {
+    "name": "SemSorter",
+    "tag": "Robotics × multimodal AI",
+    "accent": "#ffb86b",
+    "art": "arm",
+    "pitch": ["A simulated robot arm that sorts hazardous waste,", "seeing with a VLM and taking voice commands."],
+    "metrics": [["Franka Panda", "arm simulated in MuJoCo"], ["Sees", "hazards with Gemini VLM"], ["Talks", "Deepgram in, ElevenLabs out"]],
+    "stack": ["MuJoCo", "Vision-Agents SDK", "Gemini"],
+    "links": {"Repo": "https://github.com/KaustubhUp025/SemSorter", "Live demo": "https://semsorter.onrender.com"}
+  }
+]
