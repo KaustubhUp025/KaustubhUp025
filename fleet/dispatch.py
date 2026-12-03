@@ -44,7 +44,9 @@ def main():
     event = os.environ.get("EVENT_NAME", "workflow_dispatch")
     state = json.loads(STATE.read_text()) if STATE.exists() else {"recent": []}
     now = int(time.time())
-    user, goal = None, "random"
+    user = None
+    # Nightly re-plans keep the last visitor's goal so the map matches the caption.
+    goal = state["recent"][0]["goal"] if state["recent"] else "random"
 
     if event == "issues":
         title = os.environ.get("ISSUE_TITLE", "").strip()
@@ -87,16 +89,16 @@ def main():
     block = f"""<!-- FLEET:START -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="{RAW}/fleet-dark.svg?v={seed}">
-  <img width="100%" alt="Six warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="{RAW}/fleet-light.svg?v={seed}">
+  <img width="100%" alt="Ten warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="{RAW}/fleet-light.svg?v={seed}">
 </picture>
-<p align="center"><sub>{line}</sub></p>
+<p align="center">{line}</p>
 <!-- FLEET:END -->"""
     text = README.read_text()
     new = re.sub(r"<!-- FLEET:START -->.*?<!-- FLEET:END -->", lambda _: block, text, flags=re.S)
     README.write_text(new)
 
     Path("comment.md").write_text(
-        f"🤖 Dispatched! Your robot (the orange one) is heading to **{stats['goal']}**"
+        f"🤖 Dispatched! Your robot (the orange one with the outline) is heading to **{stats['goal']}**"
         + (f" (the nearest aisle cell to {stats['requested']})" if stats["goal"] != stats["requested"] else "")
         + f".\n\n| robots | makespan | moves | waits | collisions | planning time |\n|---|---|---|---|---|---|\n"
         f"| {stats['robots']} | {stats['makespan']} steps | {stats['moves']} | {stats['waits']} | "

@@ -26,7 +26,7 @@
 
 namespace fleet {
 
-constexpr int W = 16, H = 10, ROBOTS = 6, HORIZON = 96;
+constexpr int W = 16, H = 10, ROBOTS = 10, HORIZON = 96;
 
 struct Rect { int x, y, w, h; };
 // Shelf blocks of a small warehouse; aisles run between them.
@@ -199,7 +199,9 @@ int main(int argc, char** argv) {
         for (int i = 1; i < ROBOTS; ++i) {
             auto d = map.bfs(starts[i]);
             int g, tries = 0;
-            do { g = pick(); } while ((used.count(g) || d[g] < 9) && ++tries < 500);
+            // Send robots across the warehouse so their routes cross and they must yield.
+            const bool left = starts[i] % W < W / 2;
+            do { g = pick(); } while ((used.count(g) || d[g] < 10 || (g % W < W / 2) == left) && ++tries < 500);
             goals.push_back(g); used.insert(g);
         }
         if (map.bfs(starts[0])[visitor_goal] < 6) continue;  // make the visitor's robot travel
@@ -232,7 +234,7 @@ int main(int argc, char** argv) {
 
     char buf[32];
     std::snprintf(buf, sizeof buf, "%.2f", plan_ms);
-    svg::Scene scene{W, H, {}, starts, goals, paths, makespan, collisions, buf, stamp, seed,
+    svg::Scene scene{W, H, {}, starts, goals, paths, makespan, collisions, waits, buf, stamp, seed,
                      cell_name(visitor_goal)};
     for (auto& r : kShelves) scene.shelves.push_back({r.x, r.y, r.w, r.h});
     if (!svg::write(scene, svg::kLight, light) || !svg::write(scene, svg::kDark, dark)) return 1;
