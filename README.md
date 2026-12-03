@@ -8,8 +8,8 @@
 
 <!-- FLEET:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-dark.svg?v=20261203">
-  <img width="100%" alt="Six warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-light.svg?v=20261203">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-dark.svg?v=1959125850">
+  <img width="100%" alt="Six warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-light.svg?v=1959125850">
 </picture>
 <p align="center"><sub>No dispatches yet. Be the first!</sub></p>
 <!-- FLEET:END -->
