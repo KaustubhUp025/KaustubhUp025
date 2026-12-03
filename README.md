@@ -25,10 +25,10 @@
 
 ```mermaid
 flowchart LR
-    now["<b>Now</b><br/>Distributed C++ fleet management<br/>for warehouse robots"]
-    infer["<b>ML inference systems</b><br/>batching · KV cache · scheduling"]
-    gpu["<b>GPU kernels</b><br/>CUDA · Triton · profiling"]
-    robo["<b>Robot autonomy</b><br/>multi-agent planning · simulation"]
+    now["<b>Now</b><br/>C++ robot fleets"]
+    infer["<b>ML inference</b><br/>batching · KV cache"]
+    gpu["<b>GPU kernels</b><br/>CUDA · Triton"]
+    robo["<b>Autonomy</b><br/>multi-agent planning"]
     now --> infer
     now --> gpu
     now --> robo
