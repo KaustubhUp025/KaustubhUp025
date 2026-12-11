@@ -8,8 +8,8 @@ By day I write distributed, multithreaded C++ that coordinates fleets of warehou
 
 <!-- FLEET:START -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-dark.svg?v=1370639658">
-  <img width="100%" alt="Ten warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-light.svg?v=1370639658">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-dark.svg?v=1616304303">
+  <img width="100%" alt="Ten warehouse robots following collision-free routes planned by a C++ space-time A* planner" src="https://raw.githubusercontent.com/KaustubhUp025/KaustubhUp025/main/assets/fleet-light.svg?v=1616304303">
 </picture>
 <p align="center">Last dispatch: <a href="https://github.com/KaustubhUp025">@KaustubhUp025</a> sent a robot to <b>M10</b></p>
 <!-- FLEET:END -->
